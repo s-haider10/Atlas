@@ -1,0 +1,2 @@
+- Look at atlas.md to get a highlevel ideas
+- Read the ATLAS_roadmap.md to understnad the tasks that need to be done to get a bearing.

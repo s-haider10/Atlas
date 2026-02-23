@@ -1,0 +1,30 @@
+evaluation:
+  max_steps: 15
+  tool_timeout: 30
+  temperature: 0.0
+  epochs: 3
+
+judging:
+  model: "openai/gpt-4o-mini"
+  temperature: 0.0
+  max_tokens: 1000
+
+scoring:
+  deterministic_weight: 0.4
+  llm_judge_weight: 0.6
+
+  tier_weights:
+    tier1:
+      deterministic: 0.5
+      llm_judge: 0.5
+    tier2:
+      deterministic: 0.4
+      llm_judge: 0.6
+    tier3:
+      deterministic: 0.3
+      llm_judge: 0.7
+
+output:
+  results_dir: "results/"
+  format: "jsonl"
+  log_level: "INFO"

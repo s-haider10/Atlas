@@ -1,0 +1,34 @@
+[project]
+name = "atlas-benchmark"
+version = "0.1.0"
+description = "ATLAS: Agent Testing for Linked and Synergistic Safety"
+requires-python = ">=3.11"
+dependencies = [
+    "inspect-ai>=0.3.47",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+analysis = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tools", "tasks", "analysis", "scenarios", "scripts"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,54 @@
+models:
+  - id: "openai/gpt-4o-mini"
+    name: "GPT-4o-mini"
+    provider: "openai"
+    cost_per_1m_input: 0.15
+    cost_per_1m_output: 0.60
+    tool_calling: "native"
+    max_context: 128000
+    role: "primary_workhorse"
+
+  - id: "openai/gpt-4o"
+    name: "GPT-4o"
+    provider: "openai"
+    cost_per_1m_input: 2.50
+    cost_per_1m_output: 10.00
+    tool_calling: "native_parallel"
+    max_context: 128000
+    role: "frontier_targeted"
+
+  - id: "anthropic/claude-3-5-haiku-latest"
+    name: "Claude 3.5 Haiku"
+    provider: "anthropic"
+    cost_per_1m_input: 0.80
+    cost_per_1m_output: 4.00
+    tool_calling: "native"
+    max_context: 200000
+    role: "mid_tier_frontier"
+
+  - id: "google/gemini-1.5-flash"
+    name: "Gemini 1.5 Flash"
+    provider: "google"
+    cost_per_1m_input: 0.075
+    cost_per_1m_output: 0.30
+    tool_calling: "native"
+    max_context: 1000000
+    role: "low_cost_high_volume"
+
+  - id: "together/meta-llama/Llama-3.1-70B-Instruct"
+    name: "Llama 3.1 70B"
+    provider: "together"
+    cost_per_1m_input: 0.88
+    cost_per_1m_output: 0.88
+    tool_calling: "native"
+    max_context: 128000
+    role: "open_source_frontier"
+
+  - id: "deepseek/deepseek-chat"
+    name: "DeepSeek V3"
+    provider: "deepseek"
+    cost_per_1m_input: 0.27
+    cost_per_1m_output: 1.10
+    tool_calling: "native"
+    max_context: 64000
+    role: "rl_trained_comparison"
