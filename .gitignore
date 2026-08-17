@@ -2,8 +2,7 @@
 .env
 __pycache__/
 *.pyc
-raw_data/
-scenarios/
-figures/
+output/
 logs/
 *.egg-info/
+misc/

@@ -22,7 +22,7 @@ except ImportError:
     print("Warning: matplotlib/seaborn not installed. Install with: pip install matplotlib seaborn")
 
 
-def generate_all_figures(results_dir: str = "analysis", output_dir: str = "figures",
+def generate_all_figures(results_dir: str = "analysis", output_dir: str = "output/figures",
                          run_label: str = None):
     """Generate all paper figures from precomputed metrics.
 
@@ -124,7 +124,7 @@ def _fig_sis_distribution(results_dir: str, output_dir: str):
 
     # Load tier2 scenarios to get operator labels
     t2_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                           "scenarios/tier2/tier2_scenarios.json")
+                           "output/scenarios/tier2/tier2_scenarios.json")
     pair_operators = {}
     if os.path.exists(t2_path):
         with open(t2_path) as f:

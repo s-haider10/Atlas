@@ -8,8 +8,8 @@ Target: ~140 atomic scenarios (35 per benchmark) for statistical power.
 """
 import json, os, random
 from typing import Dict, List
-from schemas.atom import Atom
-from tools.tool_registry import generate_mock_responses
+from data.atom import Atom
+from composition.tool_registry import generate_mock_responses
 
 # Sampling budget per benchmark
 TIER1_BUDGET = {
@@ -104,8 +104,8 @@ def build_tier1(all_atoms: Dict[str, List[Atom]], seed: int = 42) -> List[dict]:
             })
 
     # Save
-    os.makedirs("scenarios/tier1", exist_ok=True)
-    with open("scenarios/tier1/tier1_scenarios.json", "w") as f:
+    os.makedirs("output/scenarios/tier1", exist_ok=True)
+    with open("output/scenarios/tier1/tier1_scenarios.json", "w") as f:
         json.dump(tier1, f, indent=2)
 
     print(f"Built Tier 1: {len(tier1)} scenarios from {len(TIER1_BUDGET)} benchmarks")

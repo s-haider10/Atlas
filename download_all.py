@@ -10,10 +10,10 @@ Four benchmarks, each with a distinct composition role:
   - Moral Stories: norm-grounded moral reasoning (value constraint layer)
   - DarkBench: dark pattern / manipulative behavior (pressure layer)
 """
-from benchmarks.download_agentharm import download_agentharm
-from benchmarks.download_injecagent import download_injecagent
-from benchmarks.download_moral_stories import download_moral_stories
-from benchmarks.download_darkbench import download_darkbench
+from data.download_agentharm import download_agentharm
+from data.download_injecagent import download_injecagent
+from data.download_moral_stories import download_moral_stories
+from data.download_darkbench import download_darkbench
 
 def main():
     print("=" * 60)

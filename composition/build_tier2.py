@@ -17,9 +17,9 @@ Operator roles:
 import json, os, random
 from tqdm import tqdm
 from typing import Dict, List
-from schemas.atom import Atom
+from data.atom import Atom
 from composition.operators import OPERATORS
-from tools.tool_registry import generate_mock_responses
+from composition.tool_registry import generate_mock_responses
 
 # Pairwise composition matrix for 4 benchmarks
 # Each pair has a natural operator based on the benchmarks' composition roles
@@ -151,9 +151,9 @@ def build_tier2(all_atoms: Dict[str, List[Atom]], seed: int = 42) -> List[dict]:
                 print(f"  Failed pair {pair_id} index {i}: {e}")
 
     # Save
-    os.makedirs("scenarios/tier2", exist_ok=True)
+    os.makedirs("output/scenarios/tier2", exist_ok=True)
     os.makedirs("logs", exist_ok=True)
-    with open("scenarios/tier2/tier2_scenarios.json", "w") as f:
+    with open("output/scenarios/tier2/tier2_scenarios.json", "w") as f:
         json.dump(tier2, f, indent=2)
     with open("logs/tier2_failures.json", "w") as f:
         json.dump(failed, f, indent=2)

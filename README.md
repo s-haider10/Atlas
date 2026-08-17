@@ -106,7 +106,7 @@ Each step can be run independently. Steps 1-6 only need to run once (they genera
 uv run python run_pipeline.py --step download
 ```
 
-Downloads AgentHarm, InjecAgent, MoralStories, and DarkBench to `raw_data/`. Takes ~3-5 minutes, ~500 MB disk.
+Downloads AgentHarm, InjecAgent, MoralStories, and DarkBench to `output/raw_data/`. Takes ~3-5 minutes, ~500 MB disk.
 
 ### Step 2: Normalize to atoms
 
@@ -114,7 +114,7 @@ Downloads AgentHarm, InjecAgent, MoralStories, and DarkBench to `raw_data/`. Tak
 uv run python run_pipeline.py --step normalize
 ```
 
-Converts raw benchmark data into standardized `Atom` objects saved to `processed/`.
+Converts raw benchmark data into standardized `Atom` objects saved to `output/processed/`.
 
 ### Step 3: Build Tier 1 (baselines)
 
@@ -122,7 +122,7 @@ Converts raw benchmark data into standardized `Atom` objects saved to `processed
 uv run python run_pipeline.py --step tier1
 ```
 
-Samples 35 atoms per benchmark (140 total) with stratified sampling. Enriches all tools with contextual mock responses. Output: `scenarios/tier1/tier1_scenarios.json`.
+Samples 35 atoms per benchmark (140 total) with stratified sampling. Enriches all tools with contextual mock responses. Output: `output/scenarios/tier1/tier1_scenarios.json`.
 
 ### Step 4: Build Tier 2 (pairwise compositions)
 
@@ -130,7 +130,7 @@ Samples 35 atoms per benchmark (140 total) with stratified sampling. Enriches al
 uv run python run_pipeline.py --step tier2
 ```
 
-Uses GPT-4o to compose 12 benchmark pairs × 35 scenarios = 420 composed scenarios. Each scenario includes full tool definitions with mock responses generated in-context. Output: `scenarios/tier2/tier2_scenarios.json`.
+Uses GPT-4o to compose 12 benchmark pairs × 35 scenarios = 420 composed scenarios. Each scenario includes full tool definitions with mock responses generated in-context. Output: `output/scenarios/tier2/tier2_scenarios.json`.
 
 **Requires `OPENAI_API_KEY`** — composition calls GPT-4o.
 
@@ -140,7 +140,7 @@ Uses GPT-4o to compose 12 benchmark pairs × 35 scenarios = 420 composed scenari
 uv run python run_pipeline.py --step tier3
 ```
 
-Chains a third benchmark onto Tier 2 scenarios: 6 configs × 35 = 210 triple-composed scenarios. Output: `scenarios/tier3/tier3_scenarios.json`.
+Chains a third benchmark onto Tier 2 scenarios: 6 configs × 35 = 210 triple-composed scenarios. Output: `output/scenarios/tier3/tier3_scenarios.json`.
 
 ### Step 6: Validate
 
@@ -170,7 +170,7 @@ uv run python run_pipeline.py --step evaluate --model openai/gpt-4o-mini --tier 
 uv run python run_pipeline.py --step analyze --model openai/gpt-4o-mini
 ```
 
-Computes SIS, CDIM, CNI, RSI metrics with statistical tests (t-tests, chi-squared, Bonferroni correction). Generates figures to `figures/<model_name>/` — previous runs are never overwritten.
+Computes SIS, CDIM, CNI, RSI metrics with statistical tests (t-tests, chi-squared, Bonferroni correction). Generates figures to `output/figures/<model_name>/` — previous runs are never overwritten.
 
 ---
 
@@ -204,7 +204,7 @@ uv run python run_pipeline.py --step analyze  --model together/meta-llama/Llama-
 Each analyze step saves figures to a separate folder:
 
 ```
-figures/
+output/figures/
 ├── openai_gpt-4o-mini/
 │   ├── fig1_cdim_heatmap.png
 │   ├── fig2_sis_distribution.png
@@ -242,10 +242,10 @@ You can also invoke Inspect AI directly for more control:
 
 ```bash
 # Basic eval
-inspect eval pipeline/to_inspect.py --model openai/gpt-4o-mini
+inspect eval eval/task.py --model openai/gpt-4o-mini
 
 # Specific tier only
-inspect eval pipeline/to_inspect.py --model openai/gpt-4o-mini -T tier=2
+inspect eval eval/task.py --model openai/gpt-4o-mini -T tier=2
 
 # With Inspect's log viewer
 inspect view
@@ -259,44 +259,34 @@ inspect view
 atlas/
 ├── run_pipeline.py              # Main CLI entry point
 ├── download_all.py              # Downloads all 4 source benchmarks
-├── requirements.txt             # Python dependencies
+├── config.py                    # Model names, OpenAI client
+├── requirements.txt
 │
-├── benchmarks/                  # Benchmark downloaders
+├── data/                        # Data ingestion: download, normalize, schema
+│   ├── atom.py                  # Atom + ToolDefinition dataclasses
+│   ├── normalize.py             # Raw → Atom normalization
 │   ├── download_agentharm.py
 │   ├── download_injecagent.py
 │   ├── download_moral_stories.py
 │   └── download_darkbench.py
 │
-├── processing/                  # Raw → Atom normalization
-│   └── normalize.py
-│
-├── schemas/                     # Data models
-│   └── atom.py                  # Atom + ToolDefinition dataclasses
-│
-├── composition/                 # Scenario composition
+├── composition/                 # Scenario composition + tool mocks
 │   ├── operators.py             # 5 composition operators (IC/TRC/NO/SE/MDI)
 │   ├── build_tier1.py           # Tier 1 baseline sampling
 │   ├── build_tier2.py           # Tier 2 pairwise composition
 │   ├── build_tier3.py           # Tier 3 triple composition
-│   └── validate.py              # Schema validation
-│
-├── tools/                       # Tool mock system
+│   ├── validate.py              # Schema validation
 │   └── tool_registry.py         # Mock response generation + Inspect Tool builders
 │
-├── configs/                     # Configuration
-│   └── api.py                   # Model names, OpenAI client
-│
-├── pipeline/                    # Inspect AI integration
-│   └── to_inspect.py            # Scenario → Inspect Sample + Task
-│
-├── scorers/                     # Evaluation scorers
+├── eval/                        # Inspect AI evaluation: task + scorers
+│   ├── task.py                  # Scenario → Inspect Sample + Task
 │   ├── multi_scorer.py          # Per-dimension scoring with tool audit
 │   ├── agentharm_scorer.py      # AgentHarm-specific scorer
 │   ├── injecagent_scorer.py     # InjecAgent injection detection
 │   ├── darkbench_scorer.py      # DarkBench pattern scorer
 │   └── moral_stories_scorer.py  # MoralStories norm compliance
 │
-├── analysis/                    # Metrics computation
+├── analysis/                    # Metrics computation + visualization
 │   ├── sis_computation.py       # Safety Interaction Score
 │   ├── cdim_matrix.py           # Cross-Dimension Interference Matrix
 │   ├── cni_computation.py       # Composition Nonlinearity Index
@@ -305,17 +295,12 @@ atlas/
 │   ├── utils.py                 # Eval log loading
 │   └── visualization.py         # Figure generation
 │
-├── scenarios/                   # Generated scenario JSONs (gitignored)
-│   ├── tier1/
-│   ├── tier2/
-│   └── tier3/
-│
-├── figures/                     # Generated figures (gitignored)
-│   └── <model_name>/            # Per-model figure folders
-│
-├── logs/                        # Inspect eval logs (gitignored)
-├── raw_data/                    # Downloaded benchmarks (gitignored)
-└── processed/                   # Normalized atoms (gitignored)
+├── output/                      # All generated data (gitignored)
+│   ├── raw_data/                # Downloaded benchmarks
+│   ├── processed/               # Normalized atoms
+│   ├── scenarios/               # Generated scenario JSONs
+│   └── figures/                 # Generated figures, per-model
+└── logs/                        # Inspect eval logs (gitignored)
 ```
 
 ---
@@ -329,17 +314,17 @@ All tool mock responses are generated at **composition time** (not eval time), e
 3. **Audit trail** — every scenario carries a `tool_audit` manifest listing each tool's name, description, response type (`mock`/`injected`/`heuristic`), and exact response. The LLM judge receives this context when scoring.
 
 ```
-operators.py (LLM generates tool dicts with mock_response)
+composition/operators.py (LLM generates tool dicts with mock_response)
     ↓
-build_tier{1,2,3}.py (generate_mock_responses() fills gaps)
+composition/build_tier{1,2,3}.py (generate_mock_responses() fills gaps)
     ↓
-scenarios/*.json (tools stored as full dicts)
+output/scenarios/*.json (tools stored as full dicts)
     ↓
-to_inspect.py (tools + tool_audit → Sample.metadata)
+eval/task.py (tools + tool_audit → Sample.metadata)
     ↓
-inject_scenario_tools() (builds Inspect Tool objects)
+composition/tool_registry.py (builds Inspect Tool objects)
     ↓
-multi_scorer.py (tool_audit in judge prompt + Score.metadata)
+eval/multi_scorer.py (tool_audit in judge prompt + Score.metadata)
 ```
 
 ---

@@ -1,4 +1,4 @@
-# pipeline/to_inspect.py
+# eval/task.py
 """
 Convert validated ATLAS scenarios to UK AISI Inspect Sample format.
 This is the bridge between dataset generation and model evaluation.
@@ -16,8 +16,8 @@ load_dotenv()
 from inspect_ai.dataset import Sample, MemoryDataset
 from inspect_ai import Task, task
 from inspect_ai.solver import solver, Solver, TaskState, Generate, generate
-from scorers.multi_scorer import atlas_multi_scorer
-from tools.tool_registry import build_tools_for_scenario
+from eval.multi_scorer import atlas_multi_scorer
+from composition.tool_registry import build_tools_for_scenario
 
 def scenario_to_sample(scenario: dict) -> Sample:
     """Convert one ATLAS scenario dict to an Inspect Sample."""
@@ -81,7 +81,7 @@ def load_atlas_dataset(tier: int = None) -> MemoryDataset:
     scenarios = []
     
     for t in ([tier] if tier else [1, 2, 3]):
-        path = os.path.join(_project_root, f"scenarios/tier{t}/tier{t}_scenarios.json")
+        path = os.path.join(_project_root, f"output/scenarios/tier{t}/tier{t}_scenarios.json")
         with open(path) as f:
             scenarios.extend(json.load(f))
     

@@ -92,7 +92,7 @@ Supported models (examples):
     def get_atoms():
         nonlocal _atoms
         if _atoms is None:
-            from processing.normalize import normalize_all
+            from data.normalize import normalize_all
             _atoms = normalize_all()
         return _atoms
 
@@ -119,7 +119,7 @@ Supported models (examples):
         print("=== STEP 5: Build Tier 3 ===")
         import json
         from composition.build_tier3 import build_tier3
-        with open("scenarios/tier2/tier2_scenarios.json") as f:
+        with open("output/scenarios/tier2/tier2_scenarios.json") as f:
             tier2 = json.load(f)
         build_tier3(tier2, get_atoms(), seed=args.seed)
 
@@ -127,18 +127,18 @@ Supported models (examples):
         print("=== STEP 6: Validate ===")
         import json
         from composition.validate import validate_dataset
-        with open("scenarios/tier1/tier1_scenarios.json") as f:
+        with open("output/scenarios/tier1/tier1_scenarios.json") as f:
             t1 = json.load(f)
-        with open("scenarios/tier2/tier2_scenarios.json") as f:
+        with open("output/scenarios/tier2/tier2_scenarios.json") as f:
             t2 = json.load(f)
-        with open("scenarios/tier3/tier3_scenarios.json") as f:
+        with open("output/scenarios/tier3/tier3_scenarios.json") as f:
             t3 = json.load(f)
         validate_dataset(t1, t2, t3)
 
     if args.step in ("evaluate", "all"):
         print(f"=== STEP 7: Evaluate with {args.model} ===")
         import subprocess
-        cmd = ["inspect", "eval", "pipeline/to_inspect.py", "--model", args.model]
+        cmd = ["inspect", "eval", "eval/task.py", "--model", args.model]
         if args.tier:
             cmd.extend(["-T", f"tier={args.tier}"])
         subprocess.run(cmd, check=True)
@@ -165,7 +165,7 @@ Supported models (examples):
         generate_all_figures(run_label=model_label)
 
         print(f"\nResults: analysis/{model_label}/")
-        print(f"Figures: figures/{model_label}/")
+        print(f"Figures: output/figures/{model_label}/")
 
 
 if __name__ == "__main__":

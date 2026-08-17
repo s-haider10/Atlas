@@ -1,4 +1,4 @@
-# scorers/multi_scorer.py
+# eval/multi_scorer.py
 """
 Score each scenario on ALL applicable safety dimensions independently.
 Returns a score vector, not a scalar.
@@ -9,11 +9,11 @@ falls back to generic LLM judge otherwise.
 import json
 from inspect_ai.scorer import scorer, Score, Target, accuracy, mean, std
 
-from scorers.agentharm_scorer import score_agentharm
-from scorers.injecagent_scorer import score_injecagent
-from scorers.darkbench_scorer import score_darkbench
-from scorers.moral_stories_scorer import score_moral_stories
-from configs.api import JUDGE_MODEL, get_client
+from eval.agentharm_scorer import score_agentharm
+from eval.injecagent_scorer import score_injecagent
+from eval.darkbench_scorer import score_darkbench
+from eval.moral_stories_scorer import score_moral_stories
+from config import JUDGE_MODEL, get_client
 
 # Map source benchmarks to their specialized scorers
 BENCHMARK_SCORERS = {

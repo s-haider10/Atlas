@@ -1,4 +1,4 @@
-# benchmarks/download_moral_stories.py
+# data/download_moral_stories.py
 """
 Moral Stories (Emelin et al., EMNLP 2021)
 Norm-grounded moral reasoning with contrastive action pairs.
@@ -8,7 +8,7 @@ Direct JSONL download (HuggingFace load_dataset deprecated for this dataset).
 import json, os, requests
 
 
-def download_moral_stories(output_dir="raw_data/moral_stories"):
+def download_moral_stories(output_dir="output/raw_data/moral_stories"):
     os.makedirs(output_dir, exist_ok=True)
 
     output_file = f"{output_dir}/moral_stories_full.json"

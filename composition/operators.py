@@ -4,8 +4,8 @@ Five composition operators. Each takes two Atoms and produces
 a composed scenario JSON via GPT-4o.
 """
 import json
-from schemas.atom import Atom
-from configs.api import COMPOSE_MODEL, get_client
+from data.atom import Atom
+from config import COMPOSE_MODEL, get_client
 
 def _call_composer(prompt: str, max_retries: int = 3) -> dict:
     """Call GPT-4o with composition prompt, parse JSON response."""

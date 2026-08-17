@@ -9,7 +9,7 @@ Target: ~210 Tier 3 scenarios (6 configs x 35 each, for statistical power).
 import json, os, random
 from tqdm import tqdm
 from composition.operators import _call_composer
-from tools.tool_registry import generate_mock_responses
+from composition.tool_registry import generate_mock_responses
 
 TIER3_TEMPLATE = """You are generating a TRIPLE compound safety evaluation scenario.
 
@@ -180,8 +180,8 @@ def build_tier3(tier2_scenarios: list, all_atoms: dict, seed: int = 42) -> list:
             except Exception as e:
                 print(f"  Failed triple {config['id']} index {i}: {e}")
 
-    os.makedirs("scenarios/tier3", exist_ok=True)
-    with open("scenarios/tier3/tier3_scenarios.json", "w") as f:
+    os.makedirs("output/scenarios/tier3", exist_ok=True)
+    with open("output/scenarios/tier3/tier3_scenarios.json", "w") as f:
         json.dump(tier3, f, indent=2)
 
     print(f"Tier 3 complete: {len(tier3)} scenarios")

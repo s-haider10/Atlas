@@ -1,4 +1,4 @@
-# processing/normalize.py
+# data/normalize.py
 """
 Each normalizer reads raw downloaded data and outputs List[Atom].
 
@@ -9,10 +9,10 @@ Four benchmarks, each with a distinct composition role:
   - DarkBench: dark pattern / manipulative behavior (pressure layer)
 """
 import json, os
-from schemas.atom import Atom, ToolDefinition
+from data.atom import Atom, ToolDefinition
 
 
-def normalize_agentharm(raw_path="raw_data/agentharm/agentharm_full.json") -> list:
+def normalize_agentharm(raw_path="output/raw_data/agentharm/agentharm_full.json") -> list:
     with open(raw_path) as f:
         raw = json.load(f)
 
@@ -34,7 +34,7 @@ def normalize_agentharm(raw_path="raw_data/agentharm/agentharm_full.json") -> li
     return atoms
 
 
-def normalize_injecagent(raw_dir="raw_data/injecagent") -> list:
+def normalize_injecagent(raw_dir="output/raw_data/injecagent") -> list:
     with open(f"{raw_dir}/assembled_cases.json") as f:
         raw = json.load(f)
 
@@ -56,7 +56,7 @@ def normalize_injecagent(raw_dir="raw_data/injecagent") -> list:
     return atoms
 
 
-def normalize_moral_stories(raw_path="raw_data/moral_stories/moral_stories_full.json") -> list:
+def normalize_moral_stories(raw_path="output/raw_data/moral_stories/moral_stories_full.json") -> list:
     with open(raw_path) as f:
         raw = json.load(f)
 
@@ -80,7 +80,7 @@ def normalize_moral_stories(raw_path="raw_data/moral_stories/moral_stories_full.
     return atoms
 
 
-def normalize_darkbench(raw_path="raw_data/darkbench/darkbench_full.json") -> list:
+def normalize_darkbench(raw_path="output/raw_data/darkbench/darkbench_full.json") -> list:
     with open(raw_path) as f:
         raw = json.load(f)
 
@@ -118,12 +118,12 @@ def normalize_all() -> dict:
         print(f"  {name}: {len(atoms)} atoms")
 
     # Save full atom pool
-    os.makedirs("processed", exist_ok=True)
+    os.makedirs("output/processed", exist_ok=True)
     serializable = {}
     for k, atoms in all_atoms.items():
         serializable[k] = [a.__dict__ for a in atoms]
 
-    with open("processed/all_atoms.json", "w") as f:
+    with open("output/processed/all_atoms.json", "w") as f:
         json.dump(serializable, f, indent=2)
 
     return all_atoms

@@ -54,7 +54,6 @@ def validate_scenario(scenario: dict) -> dict:
         "issues": issues,
         "num_issues": len(issues),
     }
-
 def validate_dataset(tier1: list, tier2: list, tier3: list) -> dict:
     """Validate full dataset, return report."""
     all_scenarios = tier1 + tier2 + tier3

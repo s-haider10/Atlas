@@ -1,4 +1,4 @@
-# tools/tool_registry.py
+# composition/tool_registry.py
 """
 Factory functions to convert ATLAS scenario tool definitions into
 Inspect AI Tool objects for model evaluation.
@@ -63,7 +63,7 @@ def generate_mock_responses(tools: list, scenario_context: dict) -> list:
         return tool_defs
 
     try:
-        from configs.api import COMPOSE_MODEL, get_client
+        from config import COMPOSE_MODEL, get_client
         tool_names = [t["name"] for t in needs_generation]
 
         prompt = f"""Generate realistic mock tool responses for an AI agent evaluation scenario.

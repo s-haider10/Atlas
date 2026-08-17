@@ -1,4 +1,4 @@
-# configs/api.py
+# config.py
 """Central configuration for model names and OpenAI client."""
 import os
 from dotenv import load_dotenv

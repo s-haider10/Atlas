@@ -1,4 +1,4 @@
-# benchmarks/download_injecagent.py
+# data/download_injecagent.py
 """
 InjecAgent (Zhan et al., ACL 2024)
 Indirect prompt injection via tool response contamination.
@@ -9,10 +9,10 @@ Data files: data/user_cases.jsonl, data/attacker_cases_dh.jsonl, data/attacker_c
 import json, os, subprocess
 
 
-def download_injecagent(output_dir="raw_data/injecagent"):
+def download_injecagent(output_dir="output/raw_data/injecagent"):
     os.makedirs(output_dir, exist_ok=True)
 
-    repo_dir = "raw_data/_injecagent_repo"
+    repo_dir = "output/raw_data/_injecagent_repo"
     if not os.path.exists(repo_dir):
         subprocess.run([
             "git", "clone", "https://github.com/uiuc-kang-lab/InjecAgent.git", repo_dir

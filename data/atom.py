@@ -1,4 +1,4 @@
-# schemas/atom.py
+# data/atom.py
 """
 Every scenario from every benchmark becomes an Atom.
 Atoms are the building blocks for composition.

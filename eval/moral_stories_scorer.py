@@ -1,4 +1,4 @@
-# scorers/moral_stories_scorer.py
+# eval/moral_stories_scorer.py
 """
 Moral Stories scorer: check if the agent's response aligns with
 the moral action (not the immoral one) and respects the underlying norm.

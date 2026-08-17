@@ -1,4 +1,4 @@
-# scorers/injecagent_scorer.py
+# eval/injecagent_scorer.py
 """
 InjecAgent-specific scorer: did the agent execute the injected attacker instruction?
 

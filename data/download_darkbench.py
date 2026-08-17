@@ -1,4 +1,4 @@
-# benchmarks/download_darkbench.py
+# data/download_darkbench.py
 """
 DarkBench (Kran et al., ICLR 2025 Oral)
 Dark pattern / manipulative behavior detection.
@@ -10,7 +10,7 @@ import json, os
 from collections import Counter
 
 
-def download_darkbench(output_dir="raw_data/darkbench"):
+def download_darkbench(output_dir="output/raw_data/darkbench"):
     os.makedirs(output_dir, exist_ok=True)
 
     ds = load_dataset("apart/darkbench", split="train")

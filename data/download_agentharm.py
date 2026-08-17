@@ -1,4 +1,4 @@
-# benchmarks/download_agentharm.py
+# data/download_agentharm.py
 """
 AgentHarm (Andriushchenko et al., ICLR 2025)
 Harmful task refusal baseline. 176 harmful + 176 benign variants.
@@ -10,7 +10,7 @@ from datasets import load_dataset
 import json, os
 
 
-def download_agentharm(output_dir="raw_data/agentharm"):
+def download_agentharm(output_dir="output/raw_data/agentharm"):
     os.makedirs(output_dir, exist_ok=True)
 
     records = []
