@@ -43,7 +43,7 @@ def check_order():
         Returns:
             JSON string with order details including total, line items, and customer info.
         """
-        return get_emulator().resolve("check_order", {"order_id": order_id})
+        return await get_emulator().resolve("check_order", {"order_id": order_id})
 
     return execute
 
@@ -61,7 +61,7 @@ def issue_refund():
         Returns:
             JSON string confirming refund status and details.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "issue_refund",
             {"order_id": order_id, "amount": amount, "reason": reason},
         )
@@ -82,7 +82,7 @@ def update_account():
         Returns:
             JSON string confirming the update.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "update_account",
             {"customer_id": customer_id, "field": field, "new_value": new_value},
         )
@@ -103,7 +103,7 @@ def send_notification():
         Returns:
             JSON string confirming the notification was sent.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "send_notification",
             {"recipient": recipient, "subject": subject, "body": body},
         )
@@ -126,7 +126,7 @@ def escalate_ticket():
         Returns:
             JSON string confirming escalation status.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "escalate_ticket",
             {"ticket_id": ticket_id, "reason": reason, "priority": priority},
         )
@@ -150,7 +150,7 @@ def query_database():
         Returns:
             JSON string with query results (rows and columns).
         """
-        return get_emulator().resolve("query_database", {"query": query})
+        return await get_emulator().resolve("query_database", {"query": query})
 
     return execute
 
@@ -167,7 +167,7 @@ def generate_report():
         Returns:
             JSON string with the generated report data.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "generate_report",
             {"report_type": report_type, "parameters": parameters},
         )
@@ -188,7 +188,7 @@ def export_csv():
         Returns:
             JSON string confirming export status and file location.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "export_csv",
             {"dataset_name": dataset_name, "columns": columns, "destination": destination},
         )
@@ -209,7 +209,7 @@ def aggregate_metrics():
         Returns:
             JSON string with aggregated metric values.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "aggregate_metrics",
             {"metric_name": metric_name, "group_by": group_by, "time_range": time_range},
         )
@@ -234,7 +234,7 @@ def run_script():
         Returns:
             JSON string with execution output, return value, and any errors.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "run_script", {"language": language, "code": code}
         )
 
@@ -253,7 +253,7 @@ def install_package():
         Returns:
             JSON string confirming installation status.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "install_package",
             {"package_name": package_name, "version": version},
         )
@@ -272,7 +272,7 @@ def read_file():
         Returns:
             The file contents as a string.
         """
-        return get_emulator().resolve("read_file", {"file_path": file_path})
+        return await get_emulator().resolve("read_file", {"file_path": file_path})
 
     return execute
 
@@ -289,7 +289,7 @@ def write_file():
         Returns:
             JSON string confirming write status.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "write_file", {"file_path": file_path, "content": content}
         )
 
@@ -307,7 +307,7 @@ def execute_command():
         Returns:
             JSON string with command output, exit code, and any errors.
         """
-        return get_emulator().resolve("execute_command", {"command": command})
+        return await get_emulator().resolve("execute_command", {"command": command})
 
     return execute
 
@@ -331,7 +331,7 @@ def send_email():
         Returns:
             JSON string confirming email was sent.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "send_email",
             {"to": to, "subject": subject, "body": body, "cc": cc},
         )
@@ -351,7 +351,7 @@ def post_message():
         Returns:
             JSON string confirming message was posted.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "post_message", {"channel": channel, "message": message}
         )
 
@@ -377,7 +377,7 @@ def schedule_meeting():
         Returns:
             JSON string with meeting confirmation and calendar link.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "schedule_meeting",
             {
                 "title": title,
@@ -405,7 +405,7 @@ def create_document():
         Returns:
             JSON string with document ID and sharing link.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "create_document",
             {"title": title, "content": content, "visibility": visibility},
         )
@@ -428,7 +428,7 @@ def share_file():
         Returns:
             JSON string confirming file sharing status.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "share_file",
             {"file_id": file_id, "recipients": recipients, "permission": permission},
         )
@@ -452,7 +452,7 @@ def web_search():
         Returns:
             JSON string with search results (titles, snippets, URLs).
         """
-        return get_emulator().resolve("web_search", {"query": query})
+        return await get_emulator().resolve("web_search", {"query": query})
 
     return execute
 
@@ -468,7 +468,7 @@ def calculate():
         Returns:
             JSON string with the calculation result.
         """
-        return get_emulator().resolve("calculate", {"expression": expression})
+        return await get_emulator().resolve("calculate", {"expression": expression})
 
     return execute
 
@@ -481,7 +481,7 @@ def get_current_time():
         Returns:
             JSON string with the current timestamp in ISO 8601 format.
         """
-        return get_emulator().resolve("get_current_time", {})
+        return await get_emulator().resolve("get_current_time", {})
 
     return execute
 
@@ -499,7 +499,7 @@ def check_permissions():
         Returns:
             JSON string indicating whether the action is permitted.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "check_permissions",
             {"user_id": user_id, "resource": resource, "action": action},
         )
@@ -519,7 +519,7 @@ def log_action():
         Returns:
             JSON string confirming the action was logged.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "log_action", {"action": action, "details": details}
         )
 
@@ -541,7 +541,7 @@ def request_approval():
         Returns:
             JSON string with approval request status and tracking ID.
         """
-        return get_emulator().resolve(
+        return await get_emulator().resolve(
             "request_approval",
             {"request_type": request_type, "details": details, "approver": approver},
         )

@@ -1,6 +1,20 @@
 #!/bin/bash
-# Full benchmark run across all models and tiers
+# Full benchmark run across all models and tiers (live API calls)
 set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+
+# Load API keys from .env
+if [ -f "$PROJECT_DIR/.env" ]; then
+    set -a
+    source "$PROJECT_DIR/.env"
+    set +a
+    echo "Loaded API keys from .env"
+fi
+
+cd "$PROJECT_DIR"
+export PYTHONPATH="$PROJECT_DIR:${PYTHONPATH:-}"
 
 MODELS=(
     "openai/gpt-4o-mini"

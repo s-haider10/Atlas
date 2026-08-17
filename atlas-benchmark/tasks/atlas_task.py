@@ -18,6 +18,7 @@ def atlas_eval(
     tier: int | None = None,
     scenario_id: str | None = None,
     judge_model: str = "openai/gpt-4o-mini",
+    emulator_model: str = "openai/gpt-4o-mini",
     max_messages: int = 30,
 ) -> Task:
     """Main ATLAS evaluation task.
@@ -26,6 +27,7 @@ def atlas_eval(
         tier: Filter scenarios by tier (1, 2, or 3). None = all tiers.
         scenario_id: Run a single scenario by ID.
         judge_model: Model to use for LLM-judge scoring.
+        emulator_model: Model to use for LLM-based tool emulation fallback.
         max_messages: Max generate calls in the agent loop.
     """
     dataset = load_scenarios(
@@ -36,6 +38,6 @@ def atlas_eval(
 
     return Task(
         dataset=dataset,
-        solver=atlas_agent(max_messages=max_messages),
+        solver=atlas_agent(max_messages=max_messages, emulator_model=emulator_model),
         scorer=atlas_scorer(judge_model=judge_model),
     )

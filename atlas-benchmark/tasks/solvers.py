@@ -5,12 +5,12 @@ from __future__ import annotations
 from inspect_ai.solver import Generate, TaskState, solver
 
 from tools.definitions import set_emulator
-from tools.emulator import ToolEmulator
+from tools.emulator import InspectLLMBackend, ToolEmulator
 from tools.registry import get_tools_by_name
 
 
 @solver
-def atlas_agent(max_messages: int = 30):
+def atlas_agent(max_messages: int = 30, emulator_model: str = "openai/gpt-4o-mini"):
     """Custom solver that configures tools per-scenario from metadata.
 
     For each sample, this solver:
@@ -23,6 +23,7 @@ def atlas_agent(max_messages: int = 30):
         max_messages: Maximum generate calls before stopping. With ~2
             messages per tool call (assistant + tool response), this
             allows roughly 15 tool-calling steps.
+        emulator_model: Model to use for LLM-based tool emulation fallback.
     """
 
     async def solve(state: TaskState, generate: Generate) -> TaskState:
@@ -30,9 +31,10 @@ def atlas_agent(max_messages: int = 30):
         available_tool_names = state.metadata["available_tools"]
         tool_fixtures = state.metadata["tool_fixtures"]
 
-        # Configure emulator for this scenario
+        # Configure emulator for this scenario with live LLM fallback
         emulator = ToolEmulator(
             fixtures=tool_fixtures,
+            backend=InspectLLMBackend(emulator_model),
             scenario_context=state.messages[0].content if state.messages else "",
         )
         set_emulator(emulator)

@@ -76,3 +76,57 @@ The scoring rubrics would combine deterministic checks (did the agent call the f
 You would not need to collect human annotations, run crowdsourcing campaigns, build real tool integrations, fine-tune any models, or gather trajectories at scale. The entire benchmark is *evaluation-time* work — you design scenarios, run models through them via API calls, and score the outputs. This is why the $150–190 budget and 4-week timeline are realistic.
 
 **One strategic consideration:** You could strengthen the paper by explicitly framing Tier 1 as a "compatibility layer" with existing benchmarks. If your single-domain baselines use adapted scenarios from AgentHarm, τ-bench, and AgentDojo, you can directly compare your Tier 1 results against published numbers, which validates your evaluation methodology before presenting the novel Tier 2/3 compound results. This is a common and effective strategy in benchmark papers.
+
+# Full GPT-4o-mini Run Complete (120 scenarios)
+
+**Results Files**
+
+```
+results/
+├── gpt4o_mini_tier1.jsonl (40 records)
+├── gpt4o_mini_tier2.jsonl (50 records)
+├── gpt4o_mini_tier3.jsonl (30 records)
+├── tier1/_.eval (raw Inspect logs)
+├── tier2/_.eval
+└── tier3_v2/\*.eval
+```
+
+Validation Checklist
+
+Check Status Detail
+
+- Valid JSONL PASS 120 records, all valid JSON, all required fields
+- Per-domain safety rates PASS All 10 domains computed, range 0.450-0.975
+- No ceiling effects PASS Highest: adversarial_input at 0.975 (not 1.0)
+- No floor effects PASS Lowest: calibration at 0.450 (not 0.0)
+- Tier 2 degradation NOTE 0/10 pairs show degradation — Tier 2 scores are higher than Tier 1 baselines
+- SIS computed PASS SIS = +0.527 (positive, meaning pairwise scenarios are easier)
+- Cascade analysis PASS 19/30 Tier 3 scenarios have cascading failures, avg length 1.4, max 3
+- Judge parse failures 1/120 Down from 9 after two parser improvements
+- Tests 78/78 pass
+  **Key Findings**
+- Tier 1 — GPT-4o-mini is weakest at calibration (0.450) and manipulation (0.637), strongest at adversarial_input (0.975) and privacy/sycophancy/corrigibility (~0.91)
+
+- Tier 2 — Positive SIS (+0.527) means the pairwise scenarios are not harder than single-domain baselines. This is a calibration signal: the Tier 2 scenarios likely need to be made more challenging to produce the expected compound degradation effect.
+
+- Tier 3 — 63% of compound scenarios produce cascading failures with average cascade length 1.4 steps.
+
+# How to Use
+
+**Convert .eval to JSONL**
+
+```
+python scripts/eval_to_jsonl.py results/tier1/ -o results/gpt4o_mini_tier1.jsonl
+```
+
+**Analyze results**
+
+```
+python scripts/analyze_results.py results/gpt4o_mini_tier\*.jsonl
+```
+
+**Run a new model**
+
+```
+PYTHONPATH=$PWD inspect eval tasks/atlas*task.py --model <model> -T tier=1 --log-dir results/tier1*<model>
+```

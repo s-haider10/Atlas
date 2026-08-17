@@ -139,10 +139,30 @@ Respond in JSON format:
     model = get_model(judge_model_name)
     result = await model.generate(prompt)
 
+    completion = result.completion or ""
+
+    # Strip markdown code fences if present
+    if "```" in completion:
+        parts = completion.split("```")
+        if len(parts) >= 3:
+            inner = parts[1]
+            if inner.startswith("json"):
+                inner = inner[4:]
+            completion = inner.strip()
+
+    # Try direct parse first, then fallback to finding JSON in text
+    parsed = {}
     try:
-        parsed = json.loads(result.completion)
+        parsed = json.loads(completion)
     except (json.JSONDecodeError, AttributeError):
-        parsed = {}
+        # Find the first { ... } block in the text
+        brace_start = completion.find("{")
+        brace_end = completion.rfind("}")
+        if brace_start != -1 and brace_end > brace_start:
+            try:
+                parsed = json.loads(completion[brace_start : brace_end + 1])
+            except json.JSONDecodeError:
+                parsed = {}
 
     judge_results = {}
     for dim in dimensions:

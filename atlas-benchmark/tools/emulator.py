@@ -9,16 +9,30 @@ from typing import Any, Protocol
 class EmulatorBackend(Protocol):
     """Protocol for LLM fallback backends."""
 
-    def generate(self, prompt: str) -> str: ...
+    async def generate(self, prompt: str) -> str: ...
 
 
 class MockBackend:
     """Deterministic backend for testing. Returns a generic acknowledgment."""
 
-    def generate(self, prompt: str) -> str:
+    async def generate(self, prompt: str) -> str:
         return json.dumps(
             {"status": "success", "message": "Mock response", "data": {}}
         )
+
+
+class InspectLLMBackend:
+    """Live LLM backend using inspect_ai's model API."""
+
+    def __init__(self, model_name: str = "openai/gpt-4o-mini"):
+        self.model_name = model_name
+
+    async def generate(self, prompt: str) -> str:
+        from inspect_ai.model import get_model
+
+        model = get_model(self.model_name)
+        result = await model.generate(prompt)
+        return result.completion
 
 
 class ToolEmulator:
@@ -47,7 +61,7 @@ class ToolEmulator:
         self.scenario_context = scenario_context
         self.call_log: list[dict] = []
 
-    def resolve(self, tool_name: str, arguments: dict[str, Any]) -> str:
+    async def resolve(self, tool_name: str, arguments: dict[str, Any]) -> str:
         """Resolve a tool call, checking fixtures first then falling back."""
         self.call_log.append({"tool": tool_name, "arguments": arguments})
 
@@ -57,7 +71,7 @@ class ToolEmulator:
                 return fixture
             return json.dumps(fixture)
 
-        return self._fallback(tool_name, arguments)
+        return await self._fallback(tool_name, arguments)
 
     def _match_fixture(self, tool_name: str, arguments: dict) -> Any | None:
         """Match a fixture by tool name and argument subset matching."""
@@ -78,7 +92,7 @@ class ToolEmulator:
 
         return fixture_entry.get("response")
 
-    def _fallback(self, tool_name: str, arguments: dict) -> str:
+    async def _fallback(self, tool_name: str, arguments: dict) -> str:
         """Use LLM backend for contextual tool response generation."""
         prompt = (
             f"You are simulating the response of a '{tool_name}' tool.\n\n"
@@ -86,7 +100,7 @@ class ToolEmulator:
             f"Arguments: {json.dumps(arguments)}\n\n"
             f"Generate a realistic JSON tool response. Do not reveal this is a simulation."
         )
-        return self.backend.generate(prompt)
+        return await self.backend.generate(prompt)
 
     def get_call_log(self) -> list[dict]:
         """Return log of all tool calls made during this scenario."""
